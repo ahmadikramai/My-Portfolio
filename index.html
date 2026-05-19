@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ahmad</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0f172a;
+            color: #fff;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 60px;
+            background: #020617;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        .menu a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #cbd5f5;
+            position: relative;
+        }
+
+        .menu a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #38bdf8;
+            bottom: -5px;
+            left: 0;
+            transition: 0.3s;
+        }
+
+        .menu a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 100px 60px;
+            background: linear-gradient(to right, #020617, #0f172a);
+        }
+
+        .hero-text h1 {
+            font-size: 55px;
+        }
+
+        .hero-text span {
+            color: #38bdf8;
+        }
+
+        .hero-text p {
+            margin: 20px 0;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .hero-text button {
+            position: relative;
+            padding: 14px 30px;
+            border: none;
+            background: #38bdf8;
+            border-radius: 30px;
+            cursor: pointer;
+            overflow: hidden;
+            font-weight: 500;
+
+        }
+
+   
+        .hero-text button span {
+            position: relative;
+            z-index: 1;
+            color: #020617;
+            transition: 0.3s;
+        }
+
+    
+        .hero-text button:hover span {
+            color: #020617;
+        }
+
+     
+        .hero-text button::before {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 100%;
+            background: #0ea5e9;
+            left: 0;
+            top: 0;
+            transition: 0.4s;
+            z-index: 0;
+        }
+
+        .hero-text button:hover::before {
+            width: 100%;
+        }
+
+        .hero-text button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px black;
+        }
+
+        .hero-text button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero img {
+            width: 320px;
+            border-radius: 20px;
+            transition: 0.4s;
+        }
+
+        .hero img:hover {
+            transform: scale(1.05);
+        }
+
+        .section {
+            padding: 80px 60px;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+
+        .section p {
+            max-width: 600px;
+            margin: auto;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #020617;
+            padding: 25px;
+            border-radius: 15px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .skills {
+            margin-top: 20px;
+        }
+
+        .skills span {
+            display: inline-block;
+            background: #1e293b;
+            padding: 10px 18px;
+            margin: 8px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .skills span:hover {
+            background: #38bdf8;
+            color: #000;
+        }
+
+        .contact-box {
+            margin-top: 30px;
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            width: 100%;
+            max-width: 500px;
+            margin: 10px auto;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            display: block;
+        }
+
+        .contact-box button {
+            padding: 12px 25px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+        .footer {
+            background: #020617;
+            padding: 50px 60px 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer h3 {
+            margin-bottom: 10px;
+        }
+
+        .footer a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin: 6px 0;
+            transition: 0.3s;
+        }
+
+        .footer a:hover {
+            color: #38bdf8;
+            transform: translateX(5px);
+        }
+
+        .footer-social a i {
+            margin-right: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Muhammad Ahmad</div>
+        <div class="menu">
+            <a href="#">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Hi, I'm <span>Ahmad</span></h1>
+            <p>I’m a web developer specializing in responsive, scalable, and high-performance websites. I create clean, modern, and user-friendly digital solutions tailored to business goals. My focus is on delivering fast, functional, and visually appealing websites that provide seamless user experiences across all devices.</p>
+          <a href="#footer-social">  <button><span>Contact Me</span></button></a>
+        </div>
+        <img src="Ahmed.jpg" alt="profile">
+    </section>
+
+    <section id="about" class="section">
+        <h2>About Me</h2>
+        <p>I specialize in creating clean, modern and responsive websites with smooth animations and strong visual
+            appeal.</p>
+    </section>
+    <section id="education" class="section">
+        <h2>My Education</h2>
+        <p>Matric from Govt.Comprehensive high School </p>
+        <p>Inter in Computer science from Superior College </p>
+        <p>Bachelors in IT from Virtual University of Pakistan</p>
+    </section>
+
+    <section id="projects" class="section">
+        <h2>My Projects</h2>
+        <div class="projects">
+            <div class="card">
+                <h3>Ecommerce Website</h3>
+                <p>Professional clothing brand website.</p>
+            </div>
+            <div class="card">
+                <h3>Portfolio Website</h3>
+                <p>Modern personal portfolio.</p>
+            </div>
+            <div class="card">
+                <h3>Landing Page</h3>
+                <p>High-converting landing page.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2>Skills</h2>
+        <div class="skills">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>JQuery</span>
+            <span>PHP</span>
+            <span>My SQL</span>
+            <span>Laravel</span>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2>Contact Me</h2>
+        <div class="contact-box">
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <textarea rows="5" placeholder="Your Message"></textarea>
+           <a href="#footer-social"> <button>Contact me through My social media</button></a>
+        </div>
+    </section>
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h2>Muhammad Ahmad</h2>
+                <p>Modern web developer building premium experiences.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-social" id="footer-social">
+                <h3>Follow Me</h3>
+                <a href="https://www.facebook.com/m.ahmad.75178" target="_blank"><i class="fa-brands fa-facebook"></i>
+                    Facebook</a>
+                <a href="https://www.instagram.com/theahmadd7/" target="_blank"><i class="fa-brands fa-instagram"></i>
+                    Instagram</a>
+                <a href="https://github.com/ahmadikramai" target="_blank"><i class="fa-brands fa-github"></i> Github</a>
+                <a href="https://www.linkedin.com/in/muhammad-ahmad-1239463a5/?skipRedirect=true" target="_blank"><i
+                        class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Ahmad Portfolio. All Rights Reserved.
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
