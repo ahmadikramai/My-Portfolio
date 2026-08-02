@@ -41,8 +41,8 @@
                 'Laravel Developer',
                 'Angular Developer',
                 'SEO Backlinks Expert',
-                'Full Stack Developer',
-                'Problem Solver'
+                'Full Stack Developer'
+                
             ];
             let wordIndex = 0;
             let charIndex = 0;
