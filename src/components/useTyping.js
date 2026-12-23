@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function useTyping(words, typeSpeed = 100, deleteSpeed = 60, pause = 2000) {
   const [text, setText] = useState("");

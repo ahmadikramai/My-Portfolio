@@ -1,4 +1,4 @@
-﻿export const site = {
+export const site = {
   name: "Muhammad Ahmad",
   shortName: "Muhammad Ahmad",
   firstName: "Muhammad",

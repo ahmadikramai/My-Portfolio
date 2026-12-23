@@ -1,4 +1,4 @@
-﻿import { useEffect } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import useTyping from "../components/useTyping.js";
 import { site, services, projects, education, skillCategories, toolTags } from "../data/siteData.js";
